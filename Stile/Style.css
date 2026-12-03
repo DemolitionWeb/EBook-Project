@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Poppins:wght@100;300;400;500;600&display=swap');
 
 :root {
     --green: #27ae60;
@@ -176,8 +176,203 @@ body {
     background: var(--dark-color);
 }
 
+/* home */
+.home {
+    --paper: #eef4ef;
+    --ink: #233127;
+    --wood: #9b7653;
+    --leaf: #1d7a44;
+    background: var(--paper);
+    padding: 7rem 9%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5rem;
+    align-items: center;
+}
+
+.home * {
+    text-transform: none;
+}
+
+.home-content h1 {
+    font-family: 'Literata', Georgia, serif;
+    font-size: 5rem;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 16ch;
+}
+
+.home-content p {
+    font-size: 1.7rem;
+    line-height: 1.7;
+    color: var(--light-color);
+    max-width: 46ch;
+    margin-top: 2rem;
+}
+
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 3rem;
+}
+
+.home .btn {
+    margin-top: 0;
+    font-size: 1.6rem;
+    padding: 1.2rem 2.8rem;
+    background: var(--leaf);
+    border: .2rem solid var(--leaf);
+}
+
+.home .btn:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+}
+
+.home .btn-outline {
+    background: transparent;
+    color: var(--leaf);
+}
+
+.home .btn-outline:hover {
+    background: var(--leaf);
+    border-color: var(--leaf);
+    color: #fff;
+}
+
+.home-content .home-note {
+    font-size: 1.4rem;
+    margin-top: 2rem;
+}
+
+.home a:focus-visible,
+.home button:focus-visible {
+    outline: .3rem solid var(--ink);
+    outline-offset: .3rem;
+}
+
+.shelf-books {
+    list-style: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 40rem;
+    padding: 0 2rem;
+    border-bottom: 1.4rem solid var(--wood);
+    box-shadow: 0 .6rem 0 #7a5b3e;
+}
+
+.shelf-books li {
+    display: flex;
+}
+
+.shelf-books li.lean {
+    transform: rotate(-9deg);
+    transform-origin: bottom left;
+    margin-left: 1.6rem;
+}
+
+.spine {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: var(--w);
+    height: var(--h);
+    padding: 1.8rem 0 1.8rem;
+    border-radius: .4rem .4rem .1rem .1rem;
+    color: #fff;
+    background:
+        linear-gradient(to bottom, transparent 1rem, rgba(255, 255, 255, .35) 1rem 1.3rem, transparent 1.3rem),
+        linear-gradient(to top, transparent 1rem, rgba(255, 255, 255, .35) 1rem 1.3rem, transparent 1.3rem),
+        linear-gradient(to left, rgba(0, 0, 0, .18), transparent 1.2rem),
+        var(--spine);
+}
+
+.spine-light {
+    color: var(--ink);
+}
+
+.spine-title,
+.spine-author {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.spine-title {
+    font-family: 'Literata', Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spine-author {
+    font-size: 1.2rem;
+    opacity: .85;
+}
+
+.price-tag {
+    position: absolute;
+    top: -2.6rem;
+    right: -1.6rem;
+    z-index: 1;
+    width: 4.6rem;
+    height: 4.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--leaf);
+    font-size: 1.4rem;
+    font-weight: 600;
+    border: .2rem dashed var(--leaf);
+    transform: rotate(-12deg);
+    box-shadow: 0 .2rem .4rem rgba(0, 0, 0, .15);
+}
+
+.spine:hover,
+.spine:focus-visible {
+    transform: translateY(-1.2rem);
+}
+
+.shelf-note {
+    font-size: 1.4rem;
+    color: var(--light-color);
+    text-align: center;
+    margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home * {
+        transition: none;
+    }
+
+    .spine:hover,
+    .spine:focus-visible {
+        transform: none;
+    }
+}
+
 /* media queries */
 @media (max-width:991px) {
+    .home {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 5rem 2rem;
+        gap: 4rem;
+    }
+
+    .home-content h1 {
+        font-size: 4.2rem;
+    }
+
     html {
         font-size: 55%
     }
@@ -269,7 +464,7 @@ body {
     margin: 2rem;
 }
 
-.login-form-container form h3 {
+.login-form-container form h2 {
     font-size: 2.5rem;
     text-transform: uppercase;
     color: var(--black);
