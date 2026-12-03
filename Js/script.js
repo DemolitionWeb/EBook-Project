@@ -13,6 +13,15 @@ document.querySelector('#close-login-btn').onclick = () => {
     loginForm.classList.remove('active');
 }
 
+document.querySelector('#home-search-btn').onclick = () => {
+    searchForm.classList.add('active');
+    document.querySelector('#search-box').focus({ preventScroll: true });
+}
+
+document.querySelector('#home-sell-btn').onclick = () => {
+    loginForm.classList.add('active');
+}
+
 window.onscroll = () => {
     searchForm.classList.remove('active');
     if (window.scrollY > 80) {

@@ -45,8 +45,75 @@
 
     <!-- header section ends-->
 
+    <!-- home section starts -->
 
+    <section class="home" id="home">
 
+        <div class="home-content">
+            <h1>Il tuo prossimo libro è sullo scaffale di qualcun altro.</h1>
+            <p>Compra e vendi libri usati tra lettori. Metti in vendita quelli che hai già letto e trova quelli che cerchi, a meno del prezzo di copertina.</p>
+            <div class="home-actions">
+                <button type="button" class="btn" id="home-search-btn">Cerca un libro</button>
+                <button type="button" class="btn btn-outline" id="home-sell-btn">Vendi i tuoi libri</button>
+            </div>
+            <p class="home-note">Spedizione tracciata o consegna a mano: decidi tu con il venditore.</p>
+        </div>
+
+        <div class="shelf">
+            <ul class="shelf-books" aria-label="Ultimi libri messi in vendita">
+                <li>
+                    <a href="#" class="spine" style="--spine: #2c3e66; --h: 34rem; --w: 6.2rem" aria-label="Il nome della rosa, Umberto Eco, usato, 6 euro">
+                        <span class="spine-title">Il nome della rosa</span>
+                        <span class="spine-author">Eco</span>
+                        <span class="price-tag">6 €</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="spine" style="--spine: #8c2f39; --h: 31rem; --w: 5.4rem" aria-label="La coscienza di Zeno, Italo Svevo, usato">
+                        <span class="spine-title">La coscienza di Zeno</span>
+                        <span class="spine-author">Svevo</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="spine spine-light" style="--spine: #d9a521; --h: 32rem; --w: 6.6rem" aria-label="Il Gattopardo, Giuseppe Tomasi di Lampedusa, usato, 8 euro">
+                        <span class="spine-title">Il Gattopardo</span>
+                        <span class="spine-author">Lampedusa</span>
+                        <span class="price-tag">8 €</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="spine" style="--spine: #4f6d4c; --h: 29rem; --w: 5rem" aria-label="Lessico famigliare, Natalia Ginzburg, usato">
+                        <span class="spine-title">Lessico famigliare</span>
+                        <span class="spine-author">Ginzburg</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="spine" style="--spine: #5b3a5e; --h: 35rem; --w: 5.6rem" aria-label="Le città invisibili, Italo Calvino, usato, 5 euro">
+                        <span class="spine-title">Le città invisibili</span>
+                        <span class="spine-author">Calvino</span>
+                        <span class="price-tag">5 €</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="spine" style="--spine: #233127; --h: 33rem; --w: 6rem" aria-label="Cent'anni di solitudine, Gabriel García Márquez, usato">
+                        <span class="spine-title">Cent'anni di solitudine</span>
+                        <span class="spine-author">Márquez</span>
+                    </a>
+                </li>
+                <li class="lean">
+                    <a href="#" class="spine" style="--spine: #1d7a44; --h: 30rem; --w: 5.2rem" aria-label="Il barone rampante, Italo Calvino, usato, 4 euro">
+                        <span class="spine-title">Il barone rampante</span>
+                        <span class="spine-author">Calvino</span>
+                        <span class="price-tag">4 €</span>
+                    </a>
+                </li>
+            </ul>
+            <p class="shelf-note">Ultimi libri messi in vendita dai lettori</p>
+        </div>
+
+    </section>
+
+    <!-- home section ends -->
 
 
     <!-- bottom navbar -->
@@ -63,7 +130,7 @@
     <div class="login-form-container">
         <button type="button" id="close-login-btn" class="fas fa-times" aria-label="chiudi login"></button>
         <form action="">
-            <h3>sign in</h3>
+            <h2>sign in</h2>
             <span>username</span>
             <input type="email" name="" class="box" placeholder="enter your email" id="">
             <span>password</span>
