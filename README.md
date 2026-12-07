@@ -53,8 +53,10 @@ Il sito è pensato prima di tutto per il telefono: la maggior parte delle person
 | Barra di navigazione fissa allo scroll | ✅ Funzionante |
 | Navigazione mobile in basso | ✅ Funzionante |
 | Finestra di accesso (apri e chiudi) | ✅ Funzionante (solo interfaccia) |
-| Sezioni Home, In evidenza, Recensioni, Contatti | 🔜 Da realizzare |
-| Catalogo, carrello, preferiti, vendita | 🗺️ In roadmap |
+| Home con la cassa da sfogliare e il cartellino | ✅ Funzionante |
+| Sezioni In evidenza, Come funziona, Recensioni, Vendi, Contatti | ✅ Funzionanti |
+| Carrello e preferiti nel browser | ✅ Funzionanti (`localStorage`, senza pagina dedicata) |
+| Catalogo completo, pagina del carrello, pubblicazione degli annunci | 🗺️ In roadmap |
 
 ## Come funziona
 
@@ -74,12 +76,26 @@ flowchart LR
     J --> K[Annuncio pubblicato]
 ```
 
+### La pagina principale: la bancarella
+
+La home riprende le bancarelle di libri usati delle piazze italiane: un tendone verde a strisce, casse di legno e cartellini dei prezzi.
+
+- **La cassa.** In apertura c'è una cassa di legno piena di libri in piedi. Si sfoglia con la rotella del mouse, trascinando col dito o col mouse, con le frecce della tastiera o con i pulsanti Indietro e Avanti. Toccando un libro in fondo alla pila lo tiri fuori. Quando arrivi al primo o all'ultimo libro, la rotella torna a scorrere la pagina.
+- **Le casse per genere.** Sopra la cassa scegli Tutti, Romanzi, Gialli, Classici, Ragazzi o Saggi. Il nome della cassa è scritto sul fronte di legno.
+- **Il cartellino.** Accanto alla cassa è appeso il cartellino del libro in mano: prezzo, titolo, autore, condizioni e città di chi vende, con "Aggiungi al carrello" e "Salva". Oscilla un poco quando cambi libro.
+- **Appena arrivati sul banco.** Gli ultimi sei libri in vendita, in piedi su una mensola. Toccando la copertina il libro si apre nella cassa.
+- **Come funziona.** Un interruttore "Voglio comprare / Voglio vendere" mostra i tre passi di ciascun percorso.
+- **Recensioni** dei lettori e una fascia **"Hai libri che non rileggerai?"**: scrivi il titolo e si apre l'accesso per metterlo in vendita.
+
+I libri e le recensioni sono dati di esempio scritti in `Js/script.js`, finché non c'è un backend.
+
 ### Cosa succede nell'interfaccia oggi
 
-- **Ricerca.** Su desktop la barra di ricerca è sempre visibile nell'header. Su schermi fino a 768px si apre e si chiude con l'icona 🔍 e si richiude da sola quando scorri la pagina.
+- **Ricerca.** Su desktop la barra di ricerca è sempre visibile nell'header. Su schermi fino a 768px si apre e si chiude con l'icona 🔍 e si richiude da sola quando scorri la pagina. I risultati (per titolo o autore) finiscono nella cassa; se non trova niente lo dice e propone "Mostra tutti i libri".
+- **Carrello e preferiti.** "Aggiungi al carrello" e "Salva" aggiornano il numero sulle icone dell'header e restano salvati nel browser con `localStorage`. Un breve avviso conferma ogni azione.
 - **Header fisso.** Dopo 80px di scroll la barra verde di navigazione resta agganciata in alto, così i link sono sempre a portata di mano. Lo stesso controllo parte anche al caricamento, nel caso la pagina si apra già scrollata.
 - **Navigazione mobile.** Sotto i 768px la barra verde in alto lascia il posto a una barra di icone fissa in basso, comoda da usare con il pollice.
-- **Accesso.** L'icona 👤 apre la finestra di accesso a tutto schermo; la ✕ la chiude. Il form è solo grafico: non invia ancora dati a un server.
+- **Accesso.** L'icona 👤 apre la finestra di accesso a tutto schermo; la ✕ o il tasto Esc la chiudono. Il form è solo grafico: non invia ancora dati a un server.
 
 ## Funzionalità
 
@@ -87,16 +103,15 @@ flowchart LR
 
 - Layout responsive con tre punti di rottura: 991px, 768px e 450px.
 - Dimensioni in `rem` collegate alla dimensione del testo della pagina: rimpicciolendo la radice si riduce tutta l'interfaccia in proporzione.
-- Colori e bordi centralizzati in variabili CSS (`--green`, `--dark-color`, `--border`, `--box-shadow`), per cambiare tema in un solo punto.
-- Icone di Font Awesome e font Poppins da CDN, senza nulla da installare.
+- Colori centralizzati in variabili CSS (`--tendone`, `--legno`, `--kraft`, `--inchiostro`, `--rosso`), per cambiare tema in un solo punto.
+- Icone di Font Awesome e font Young Serif e Atkinson Hyperlegible da Google Fonts, senza nulla da installare.
+- Accessibilità: pulsanti veri al posto dei `div`, `aria-label` sulle icone, focus visibile da tastiera, movimento ridotto rispettato.
 
 ### In arrivo
 
-- **Catalogo** con schede dei libri: copertina, autore, condizioni, prezzo e venditore.
-- **Libri in evidenza** in un carosello scorrevole.
-- **Preferiti e carrello** salvati nel browser con `localStorage`.
+- **Catalogo completo** con una scheda per ogni libro.
+- **Pagine del carrello e dei preferiti**, per vedere e togliere i libri salvati.
 - **Pagina per vendere** un libro, con anteprima della foto.
-- **Recensioni** dei lettori e **contatti**.
 
 ## Tecnologie
 
@@ -104,9 +119,9 @@ flowchart LR
 |---|---|
 | **HTML5** | Struttura semantica: `header`, `nav`, `form` |
 | **CSS3** | Layout con Flexbox, variabili CSS, media query |
-| **JavaScript (vanilla)** | Interazioni: ricerca, header fisso, finestra di accesso |
+| **JavaScript (vanilla)** | Interazioni: cassa da sfogliare, ricerca, carrello e preferiti, header fisso, accesso |
 | **Font Awesome 6** | Icone (libro, ricerca, cuore, carrello, utente) |
-| **Google Fonts – Poppins** | Tipografia |
+| **Google Fonts – Young Serif e Atkinson Hyperlegible** | Titoli e prezzi; testo e interfaccia |
 | **Playwright** | Verifica del comportamento nel browser |
 
 Non c'è nessun framework e nessun passaggio di build: il sito è HTML, CSS e JavaScript puri, così si apre e si modifica subito.
@@ -115,11 +130,11 @@ Non c'è nessun framework e nessun passaggio di build: il sito è HTML, CSS e Ja
 
 ```text
 EBook-Project/
-├── index.html        # pagina principale: header, navbar mobile, finestra di accesso
+├── index.html        # pagina principale: header, bancarella, sezioni, navbar mobile, accesso
 ├── Js/
-│   └── script.js     # ricerca, header fisso allo scroll, apertura e chiusura dell'accesso
+│   └── script.js     # libri di esempio, cassa, cartellino, ricerca, carrello, preferiti, accesso
 ├── Stile/
-│   └── Style.css     # variabili, layout, componenti, media query
+│   └── Style.css     # variabili, tendone, cassa, cartellino, sezioni, media query
 ├── LICENSE           # GPL-3.0
 └── README.md
 ```
@@ -193,11 +208,13 @@ Dopo le correzioni ho verificato il comportamento con **Playwright** su un serve
 - [x] Header fisso allo scroll
 - [x] Navigazione mobile in basso
 - [x] Finestra di accesso apribile e chiudibile
-- [ ] Sezioni Home, In evidenza, Recensioni e Contatti
-- [ ] Catalogo con schede dei libri
-- [ ] Preferiti e carrello con `localStorage`
+- [x] Home "bancarella" con la cassa da sfogliare
+- [x] Sezioni In evidenza, Come funziona, Recensioni, Vendi e Contatti
+- [x] Preferiti e carrello con `localStorage`
+- [x] Accessibilità: pulsanti veri al posto dei `div`, `aria-label` sulle icone, focus visibile
+- [ ] Catalogo completo con una scheda per ogni libro
+- [ ] Pagine del carrello e dei preferiti
 - [ ] Pagina per mettere in vendita un libro
-- [ ] Accessibilità: pulsanti veri al posto dei `div`, `aria-label` sulle icone, focus visibile
 - [ ] Backend per account, annunci e ordini
 
 ## Contribuire

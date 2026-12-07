@@ -1,154 +1,287 @@
 <!DOCTYPE html>
-<html lang="IT">
+<html lang="it">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EbooK</title>
+    <meta name="description" content="Libri usati da lettori di tutta Italia. Sfoglia le casse, compra a pochi euro, vendi quelli che hai già letto.">
 
-    <!-- font awesone cdn link-->
+    <!-- font awesome cdn link -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <!-- custom css file link-->
-    <link rel="stylesheet" href="Stile/Style.css">
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap">
 
+    <!-- custom css file link -->
+    <link rel="stylesheet" href="Stile/Style.css">
 </head>
 
 <body>
 
-    <!-- header section starts-->
+    <!-- header section starts -->
 
     <header class="header">
         <div class="header-1">
-            <a href="#" class="logo"> <i class="fas fa-book"></i>EbooK</a>
-            <form action="" class="search-form">
-                <input type="search" name="" placeholder="search here..." id="search-box">
-                <label for="search-box" class="fas fa-search"></label>
+            <a href="#home" class="logo"><i class="fas fa-book" aria-hidden="true"></i>EbooK</a>
+            <form class="search-form" role="search">
+                <input type="search" name="q" placeholder="Cerca titolo o autore" id="search-box" aria-label="Cerca titolo o autore">
+                <button type="submit" class="fas fa-search" aria-label="Cerca"></button>
             </form>
             <div class="icons">
-                <div id="search-btn" class="fas fa-search"></div>
-                <a href="#" class="fas fa-heart"></a>
-                <a href="#" class="fas fa-shopping-cart"></a>
-                <div id="login-btn" class="fas fa-user"></div>
+                <button type="button" id="search-btn" class="fas fa-search" aria-label="Apri la ricerca"></button>
+                <a href="#" class="fas fa-heart" aria-label="Preferiti"><span class="count" id="fav-count" hidden></span></a>
+                <a href="#" class="fas fa-shopping-cart" aria-label="Carrello"><span class="count" id="cart-count" hidden></span></a>
+                <button type="button" id="login-btn" class="fas fa-user" aria-label="Accedi"></button>
             </div>
         </div>
         <div class="header-2">
-            <nav class="navbar">
+            <nav class="navbar" aria-label="Sezioni">
                 <a href="#home">Home</a>
-                <a href="#featured">featured</a>
-                <a href="#reviews">reviews</a>
-                <a href="#contact">Contact</a>
+                <a href="#featured">In evidenza</a>
+                <a href="#how">Come funziona</a>
+                <a href="#reviews">Recensioni</a>
+                <a href="#contact">Contatti</a>
             </nav>
         </div>
     </header>
 
-    <!-- header section ends-->
+    <!-- header section ends -->
 
-    <!-- home section starts -->
+    <main>
 
-    <section class="home" id="home">
+        <!-- home section starts -->
 
-        <div class="home-content">
-            <h1>Il tuo prossimo libro è sullo scaffale di qualcun altro.</h1>
-            <p>Compra e vendi libri usati tra lettori. Metti in vendita quelli che hai già letto e trova quelli che cerchi, a meno del prezzo di copertina.</p>
-            <div class="home-actions">
-                <button type="button" class="btn" id="home-search-btn">Cerca un libro</button>
-                <button type="button" class="btn btn-outline" id="home-sell-btn">Vendi i tuoi libri</button>
+        <section class="home" id="home">
+
+            <div class="home-content">
+                <h1>Rovista tra i libri che altri lettori hanno già finito.</h1>
+                <p>Libri usati da lettori di tutta Italia, a pochi euro. Sfoglia la cassa come faresti a una bancarella e, quando trovi quello giusto, portalo a casa.</p>
+                <div class="home-actions">
+                    <button type="button" class="btn" id="home-search-btn">Cerca un libro</button>
+                    <button type="button" class="btn btn-outline" id="home-sell-btn">Vendi i tuoi libri</button>
+                </div>
+                <p class="home-note">Spedizione tracciata o consegna a mano: decidi tu con chi vende.</p>
             </div>
-            <p class="home-note">Spedizione tracciata o consegna a mano: decidi tu con il venditore.</p>
-        </div>
 
-        <div class="shelf">
-            <ul class="shelf-books" aria-label="Ultimi libri messi in vendita">
+            <div class="stall">
+                <div class="genres" role="group" aria-label="Scegli la cassa">
+                    <button type="button" class="genre" data-genre="tutti" aria-pressed="true">Tutti</button>
+                    <button type="button" class="genre" data-genre="romanzi" aria-pressed="false">Romanzi</button>
+                    <button type="button" class="genre" data-genre="gialli" aria-pressed="false">Gialli</button>
+                    <button type="button" class="genre" data-genre="classici" aria-pressed="false">Classici</button>
+                    <button type="button" class="genre" data-genre="ragazzi" aria-pressed="false">Ragazzi</button>
+                    <button type="button" class="genre" data-genre="saggi" aria-pressed="false">Saggi</button>
+                </div>
+
+                <div class="stall-body">
+                    <div class="crate" id="crate" tabindex="0" role="region" aria-roledescription="cassa di libri" aria-label="Cassa di libri: usa le frecce per sfogliare">
+                        <ul class="crate-books" id="crate-books"></ul>
+                        <div class="crate-empty" id="crate-empty" hidden>
+                            <p id="crate-empty-text"></p>
+                            <button type="button" class="btn btn-small" id="crate-reset">Mostra tutti i libri</button>
+                        </div>
+                        <div class="crate-front" aria-hidden="true"><span id="crate-label">Di tutto un po'</span></div>
+                    </div>
+
+                    <div class="crate-nav">
+                        <div class="crate-controls">
+                            <button type="button" class="step" id="crate-prev"><i class="fas fa-chevron-left" aria-hidden="true"></i>Indietro</button>
+                            <p id="crate-counter"></p>
+                            <button type="button" class="step" id="crate-next">Avanti<i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                        </div>
+                        <p class="sr-only" id="crate-live" aria-live="polite"></p>
+                        <p class="crate-hint">Scorri sulla cassa o trascinala per sfogliare. Tocca un libro in fondo per tirarlo fuori.</p>
+                    </div>
+
+                    <div class="tag-wrap">
+                        <div class="tag" id="tag">
+                            <p class="tag-price" id="tag-price"></p>
+                            <h2 class="tag-title" id="tag-title"></h2>
+                            <p class="tag-author" id="tag-author"></p>
+                            <dl class="tag-meta">
+                                <div><dt>Condizioni</dt><dd id="tag-condition"></dd></div>
+                                <div><dt>Spedisce da</dt><dd id="tag-city"></dd></div>
+                            </dl>
+                            <div class="tag-actions">
+                                <button type="button" class="btn btn-small" id="tag-cart">Aggiungi al carrello</button>
+                                <button type="button" class="fav" id="tag-fav" aria-pressed="false"><i class="fas fa-heart" aria-hidden="true"></i><span>Salva</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- home section ends -->
+
+        <!-- featured section starts -->
+
+        <section class="featured" id="featured">
+            <div class="section-head">
+                <h2>Appena arrivati sul banco</h2>
+                <p>Gli ultimi libri messi in vendita. Quando sono andati, sono andati.</p>
+            </div>
+            <ul class="bench" id="bench"></ul>
+        </section>
+
+        <!-- featured section ends -->
+
+        <!-- how section starts -->
+
+        <section class="how" id="how">
+            <div class="section-head">
+                <h2>Come funziona</h2>
+                <div class="switch" role="group" aria-label="Cosa vuoi fare">
+                    <button type="button" data-flow="buy" aria-pressed="true">Voglio comprare</button>
+                    <button type="button" data-flow="sell" aria-pressed="false">Voglio vendere</button>
+                </div>
+            </div>
+
+            <ol class="steps" data-flow="buy">
                 <li>
-                    <a href="#" class="spine" style="--spine: #2c3e66; --h: 34rem; --w: 6.2rem" aria-label="Il nome della rosa, Umberto Eco, usato, 6 euro">
-                        <span class="spine-title">Il nome della rosa</span>
-                        <span class="spine-author">Eco</span>
-                        <span class="price-tag">6 €</span>
-                    </a>
+                    <h3>Trova il libro</h3>
+                    <p>Sfoglia le casse per genere o cerca un titolo, un autore.</p>
                 </li>
                 <li>
-                    <a href="#" class="spine" style="--spine: #8c2f39; --h: 31rem; --w: 5.4rem" aria-label="La coscienza di Zeno, Italo Svevo, usato">
-                        <span class="spine-title">La coscienza di Zeno</span>
-                        <span class="spine-author">Svevo</span>
-                    </a>
+                    <h3>Controlla il cartellino</h3>
+                    <p>Prezzo, condizioni e città di chi vende sono sempre in vista.</p>
                 </li>
                 <li>
-                    <a href="#" class="spine spine-light" style="--spine: #d9a521; --h: 32rem; --w: 6.6rem" aria-label="Il Gattopardo, Giuseppe Tomasi di Lampedusa, usato, 8 euro">
-                        <span class="spine-title">Il Gattopardo</span>
-                        <span class="spine-author">Lampedusa</span>
-                        <span class="price-tag">8 €</span>
-                    </a>
+                    <h3>Ricevilo</h3>
+                    <p>Con spedizione tracciata, oppure a mano se abitate vicini.</p>
+                </li>
+            </ol>
+
+            <ol class="steps" data-flow="sell" hidden>
+                <li>
+                    <h3>Fotografa il libro</h3>
+                    <p>Copertina e dorso, dal telefono. Bastano due foto.</p>
                 </li>
                 <li>
-                    <a href="#" class="spine" style="--spine: #4f6d4c; --h: 29rem; --w: 5rem" aria-label="Lessico famigliare, Natalia Ginzburg, usato">
-                        <span class="spine-title">Lessico famigliare</span>
-                        <span class="spine-author">Ginzburg</span>
-                    </a>
+                    <h3>Scegli condizioni e prezzo</h3>
+                    <p>Come nuovo, buono o con segni d'uso: dillo chiaramente e vendi prima.</p>
                 </li>
                 <li>
-                    <a href="#" class="spine" style="--spine: #5b3a5e; --h: 35rem; --w: 5.6rem" aria-label="Le città invisibili, Italo Calvino, usato, 5 euro">
-                        <span class="spine-title">Le città invisibili</span>
-                        <span class="spine-author">Calvino</span>
-                        <span class="price-tag">5 €</span>
-                    </a>
+                    <h3>Spedisci o consegna</h3>
+                    <p>Quando qualcuno lo compra, ricevi un avviso e vi accordate.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- how section ends -->
+
+        <!-- reviews section starts -->
+
+        <section class="reviews" id="reviews">
+            <div class="section-head">
+                <h2>Cosa dicono i lettori</h2>
+            </div>
+            <ul class="notes">
+                <li>
+                    <blockquote>
+                        <p>Cercavo da mesi una vecchia edizione del Gattopardo. L'ho trovata a otto euro, con la dedica del primo proprietario.</p>
+                    </blockquote>
+                    <p class="who">Giulia, Bologna. Ha comprato 6 libri</p>
                 </li>
                 <li>
-                    <a href="#" class="spine" style="--spine: #233127; --h: 33rem; --w: 6rem" aria-label="Cent'anni di solitudine, Gabriel García Márquez, usato">
-                        <span class="spine-title">Cent'anni di solitudine</span>
-                        <span class="spine-author">Márquez</span>
-                    </a>
+                    <blockquote>
+                        <p>Ho liberato due ripiani della libreria in un weekend. Le foto dal telefono si caricano in un attimo.</p>
+                    </blockquote>
+                    <p class="who">Marco, Bari. Ha venduto 23 libri</p>
                 </li>
-                <li class="lean">
-                    <a href="#" class="spine" style="--spine: #1d7a44; --h: 30rem; --w: 5.2rem" aria-label="Il barone rampante, Italo Calvino, usato, 4 euro">
-                        <span class="spine-title">Il barone rampante</span>
-                        <span class="spine-author">Calvino</span>
-                        <span class="price-tag">4 €</span>
-                    </a>
+                <li>
+                    <blockquote>
+                        <p>Mi piace sfogliare la cassa dei gialli la sera. È come passare davanti alla bancarella sotto casa.</p>
+                    </blockquote>
+                    <p class="who">Sara, Torino. Ha comprato 11 libri</p>
                 </li>
             </ul>
-            <p class="shelf-note">Ultimi libri messi in vendita dai lettori</p>
+        </section>
+
+        <!-- reviews section ends -->
+
+        <!-- sell section starts -->
+
+        <section class="sell" id="sell">
+            <div class="sell-inner">
+                <h2>Hai libri che non rileggerai?</h2>
+                <p>Mettili sul banco. Un annuncio si prepara in un paio di minuti, dal telefono.</p>
+                <form class="sell-form" id="sell-form" novalidate>
+                    <label for="sell-title">Titolo del libro</label>
+                    <div class="sell-row">
+                        <input type="text" id="sell-title" placeholder="Per esempio: Il barone rampante" aria-describedby="sell-error">
+                        <button type="submit" class="btn">Metti in vendita</button>
+                    </div>
+                    <p class="sell-error" id="sell-error" hidden>Scrivi il titolo del libro che vuoi vendere.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- sell section ends -->
+
+    </main>
+
+    <!-- footer / contact -->
+
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <div>
+                <a href="#home" class="logo"><i class="fas fa-book" aria-hidden="true"></i>EbooK</a>
+                <p>Il mercato dei libri usati tra lettori.</p>
+            </div>
+            <div>
+                <h2>Contatti</h2>
+                <p>Assistenza dal lunedì al venerdì, dalle 9 alle 18.</p>
+                <p>Scrivici dalla pagina del progetto su <a href="https://github.com/DemolitionWeb/EBook-Project">GitHub</a>.</p>
+            </div>
+            <div>
+                <h2>Vai a</h2>
+                <ul>
+                    <li><a href="#featured">In evidenza</a></li>
+                    <li><a href="#how">Come funziona</a></li>
+                    <li><a href="#sell">Vendi i tuoi libri</a></li>
+                </ul>
+            </div>
         </div>
-
-    </section>
-
-    <!-- home section ends -->
-
+    </footer>
 
     <!-- bottom navbar -->
-    <nav class="bottom-navbar">
-        <a href="#home" class="fas fa-home"></a>
-        <a href="#featured" class="fas fa-list"></a>
-        <a href="#reviews" class="fas fa-tags"></a>
-        <a href="#reviews" class="fas fa-comments"></a>
+    <nav class="bottom-navbar" aria-label="Sezioni">
+        <a href="#home" class="fas fa-home" aria-label="Home"></a>
+        <a href="#featured" class="fas fa-list" aria-label="In evidenza"></a>
+        <a href="#sell" class="fas fa-tags" aria-label="Vendi"></a>
+        <a href="#reviews" class="fas fa-comments" aria-label="Recensioni"></a>
     </nav>
 
-
+    <!-- toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- login form -->
-    <div class="login-form-container">
-        <button type="button" id="close-login-btn" class="fas fa-times" aria-label="chiudi login"></button>
-        <form action="">
-            <h2>sign in</h2>
-            <span>username</span>
-            <input type="email" name="" class="box" placeholder="enter your email" id="">
-            <span>password</span>
-            <input type="password" name="" class="box" placeholder="enter your password" id="">
+    <div class="login-form-container" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <button type="button" id="close-login-btn" class="fas fa-times" aria-label="Chiudi l'accesso"></button>
+        <form>
+            <h2 id="login-title">Accedi</h2>
+            <p class="login-reason" id="login-reason" hidden></p>
+            <label for="login-email">Email</label>
+            <input type="email" class="box" placeholder="nome@esempio.it" id="login-email" autocomplete="email">
+            <label for="login-password">Password</label>
+            <input type="password" class="box" id="login-password" autocomplete="current-password">
             <div class="checkbox">
-                <input type="checkbox" name="" id="remember-me">
-                <label for="remember-me"> remember-me </label>
+                <input type="checkbox" id="remember-me">
+                <label for="remember-me">Ricordami</label>
             </div>
-            <input type="submit" value="sign in" class="btn">
-            <p>forget password? <a href="#">click here</a></p>
-            <p>don't have an account?<a href="#">click here</a></p>
+            <input type="submit" value="Accedi" class="btn">
+            <p>Password dimenticata? <a href="#">Recuperala</a></p>
+            <p>Non hai un account? <a href="#">Registrati</a></p>
         </form>
     </div>
 
-
-
-
-    <!-- custom file js link---->
+    <!-- custom js file link -->
     <script src="Js/script.js"></script>
 </body>
 
